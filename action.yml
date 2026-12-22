@@ -1,0 +1,26 @@
+name: ScriptPreflight Gate
+description: Static preflight of the scripts and configs changed in a pull request. Scripts are read through the GitHub API and never run.
+author: ScriptPreflight
+branding:
+  icon: shield
+  color: blue
+inputs:
+  api-key:
+    description: ScriptPreflight pipeline key (spk_...). Store it as a repository secret.
+    required: true
+  fail-when-unreachable:
+    description: Fail the check when ScriptPreflight cannot check the pull request (API unreachable, timeout, allowance, kill switch). Default is to warn and pass.
+    required: false
+    default: 'false'
+  github-token:
+    description: Token for the GitHub API. The default workflow token is enough.
+    required: false
+    default: ${{ github.token }}
+outputs:
+  gate:
+    description: Conclusion of the ScriptPreflight Gate check (success, failure or neutral).
+  sarif-file:
+    description: Path of the SARIF file written to the runner temp directory.
+runs:
+  using: node24
+  main: dist/index.js
