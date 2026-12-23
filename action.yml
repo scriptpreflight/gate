@@ -2,7 +2,7 @@ name: ScriptPreflight Gate
 description: Static preflight of the scripts and configs changed in a pull request. Scripts are read through the GitHub API and never run.
 author: ScriptPreflight
 branding:
-  icon: shield
+  icon: terminal
   color: blue
 inputs:
   api-key:
